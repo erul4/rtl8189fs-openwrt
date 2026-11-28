@@ -30,7 +30,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y \
-            bc build-essential gcc-aarch64-linux-gnu kmod qemu-user-binfmt
+            bc binfmt-support build-essential gcc-aarch64-linux-gnu kmod qemu-user-binfmt
           sudo update-binfmts --enable qemu-aarch64
 
       - name: Download matching Ophub kernel headers

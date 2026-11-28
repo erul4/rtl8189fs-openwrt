@@ -26,6 +26,12 @@ make package/feeds/rtl8189fs/rtl8189fs/compile V=s
 
 The package builds `8189fs.ko` through OpenWrt's kernel Kbuild, installs it under `/lib/modules`, depends on `kmod-cfg80211`, and configures module autoload.
 
+## Automated build and release
+
+GitHub Actions builds the module against Ophub's prepared ARM64 headers for `6.12.119-ophub` on pull requests and manual runs. A manual run can select another Ophub kernel version that has a matching header archive in the `ophub/kernel` `kernel_stable` release. The build verifies the header checksum and module vermagic, then uploads the `.ko`, SHA-256 checksum, and build metadata.
+
+Push a version tag such as `v1.0.0` to create a GitHub Release with those build artifacts attached. Tag releases currently target `6.12.119-ophub`.
+
 ## Kernel ABI requirement
 
 Build this package in the exact OpenWrt kernel build tree used by the image that will load it. The module must match that kernel's version, configuration, symbol versions, architecture, and vermagic. A successful compile alone does not prove runtime compatibility.

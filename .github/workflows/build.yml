@@ -41,6 +41,7 @@ jobs:
           release="$RUNNER_TEMP/ophub-kernel.tar.gz"
           header="$RUNNER_TEMP/header-${KERNEL_VERSION}-ophub.tar.gz"
           headers_dir="$RUNNER_TEMP/kernel-headers"
+          cd "$RUNNER_TEMP"
 
           curl --fail --location --retry 3 \
             "https://github.com/ophub/kernel/releases/download/kernel_stable/${KERNEL_VERSION}.tar.gz" \

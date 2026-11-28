@@ -1,0 +1,285 @@
+diff --git a/Makefile b/Makefile
+index a08d1f6..99c591a 100644
+--- a/Makefile
++++ b/Makefile
+@@ -23,7 +23,9 @@ ccflags-y += -I$(src)/include
+ 
+ ccflags-y += -DCONFIG_LITTLE_ENDIAN
+ ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ifeq ($(CONFIG_CONCURRENT_MODE),y)
+ ccflags-y += -DCONFIG_CONCURRENT_MODE
++endif
+ 
+ ldflags-y += --strip-debug
+ 
+@@ -1279,7 +1281,9 @@ ccflags-y += -DCONFIG_PLATFORM_NV_TK1
+ ccflags-y += -DCONFIG_LITTLE_ENDIAN
+ # default setting for Android 4.1, 4.2
+ ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ifeq ($(CONFIG_CONCURRENT_MODE),y)
+ ccflags-y += -DCONFIG_CONCURRENT_MODE
++endif
+ ccflags-y += -DCONFIG_P2P_IPS -DCONFIG_PLATFORM_ANDROID
+ # Enable this for Android 5.0
+ ccflags-y += -DCONFIG_RADIO_WORK
+@@ -1324,7 +1328,9 @@ ccflags-y += -DCONFIG_LITTLE_ENDIAN
+ #ccflags-y += -DRTW_ENABLE_WIFI_CONTROL_FUNC
+ # default setting for Android 4.1, 4.2, 4.3, 4.4
+ ccflags-y += -DCONFIG_PLATFORM_ACTIONS_ATM705X
++ifeq ($(CONFIG_CONCURRENT_MODE),y)
+ ccflags-y += -DCONFIG_CONCURRENT_MODE
++endif
+ ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ 
+ # Enable this for Android 5.0
+@@ -1345,7 +1351,9 @@ ccflags-y += -DCONFIG_LITTLE_ENDIAN
+ ccflags-y += -DCONFIG_PLATFORM_ARM_SUN50IW1P1
+ ccflags-y += -DCONFIG_TRAFFIC_PROTECT
+ # default setting for Android 4.1, 4.2
++ifeq ($(CONFIG_CONCURRENT_MODE),y)
+ ccflags-y += -DCONFIG_CONCURRENT_MODE
++endif
+ ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ ccflags-y += -DCONFIG_RESUME_IN_WORKQUEUE
+ ccflags-y += -DCONFIG_PLATFORM_OPS
+@@ -1383,7 +1391,9 @@ KSRC:= /usr/src/Mstar_kernel/2.6.28.9/
+ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_MSTAR), y)
++ifeq ($(CONFIG_CONCURRENT_MODE),y)
+ ccflags-y += -DCONFIG_CONCURRENT_MODE
++endif
+ ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ ccflags-y += -DCONFIG_LITTLE_ENDIAN
+ ccflags-y += -DCONFIG_PLATFORM_MSTAR
+@@ -1410,7 +1420,9 @@ ifeq ($(CONFIG_PLATFORM_ANDROID_INTEL_X86), y)
+ ccflags-y += -DCONFIG_PLATFORM_ANDROID_INTEL_X86
+ ccflags-y += -DCONFIG_PLATFORM_INTEL_BYT
+ ccflags-y += -DCONFIG_LITTLE_ENDIAN -DCONFIG_PLATFORM_ANDROID
++ifeq ($(CONFIG_CONCURRENT_MODE),y)
+ ccflags-y += -DCONFIG_CONCURRENT_MODE
++endif
+ ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ ccflags-y += -DCONFIG_SKIP_SIGNAL_SCALE_MAPPING
+ ifeq ($(CONFIG_SDIO_HCI), y)
+@@ -1420,7 +1432,9 @@ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_JB_X86), y)
+ ccflags-y += -DCONFIG_LITTLE_ENDIAN
++ifeq ($(CONFIG_CONCURRENT_MODE),y)
+ ccflags-y += -DCONFIG_CONCURRENT_MODE
++endif
+ ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ SUBARCH := $(shell uname -m | sed -e s/i.86/i386/)
+ ARCH := $(SUBARCH)
+@@ -1571,7 +1585,9 @@ ifeq ($(CONFIG_PLATFORM_TEGRA3_CARDHU), y)
+ ccflags-y += -DCONFIG_LITTLE_ENDIAN
+ # default setting for Android 4.1, 4.2
+ ccflags-y += -DRTW_ENABLE_WIFI_CONTROL_FUNC
++ifeq ($(CONFIG_CONCURRENT_MODE),y)
+ ccflags-y += -DCONFIG_CONCURRENT_MODE
++endif
+ ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ ARCH := arm
+ CROSS_COMPILE := /home/android_sdk/nvidia/tegra-16r3-partner-android-4.1_20120723/prebuilt/linux-x86/toolchain/arm-eabi-4.4.3/bin/arm-eabi-
+@@ -1583,7 +1599,9 @@ ifeq ($(CONFIG_PLATFORM_TEGRA4_DALMORE), y)
+ ccflags-y += -DCONFIG_LITTLE_ENDIAN
+ # default setting for Android 4.1, 4.2
+ ccflags-y += -DRTW_ENABLE_WIFI_CONTROL_FUNC
++ifeq ($(CONFIG_CONCURRENT_MODE),y)
+ ccflags-y += -DCONFIG_CONCURRENT_MODE
++endif
+ ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ ARCH := arm
+ CROSS_COMPILE := /home/android_sdk/nvidia/tegra-17r9-partner-android-4.2-dalmore_20130131/prebuilts/gcc/linux-x86/arm/arm-eabi-4.6/bin/arm-eabi-
+@@ -1610,7 +1628,9 @@ endif
+ ifeq ($(CONFIG_PLATFORM_ARM_TCC8920_JB42), y)
+ ccflags-y += -DCONFIG_LITTLE_ENDIAN
+ # default setting for Android 4.1, 4.2
++ifeq ($(CONFIG_CONCURRENT_MODE),y)
+ ccflags-y += -DCONFIG_CONCURRENT_MODE
++endif
+ ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ ARCH := arm
+ CROSS_COMPILE := /home/android_sdk/Telechips/v13.03_r1-tcc-android-4.2.2_ds_patched/prebuilts/gcc/linux-x86/arm/arm-eabi-4.6/bin/arm-eabi-
+@@ -1630,7 +1650,9 @@ ifeq ($(CONFIG_PLATFORM_ARM_RK3188), y)
+ ccflags-y += -DCONFIG_LITTLE_ENDIAN -DCONFIG_PLATFORM_ANDROID -DCONFIG_PLATFORM_ROCKCHIPS
+ # default setting for Android 4.1, 4.2, 4.3, 4.4
+ ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ifeq ($(CONFIG_CONCURRENT_MODE),y)
+ ccflags-y += -DCONFIG_CONCURRENT_MODE
++endif
+ # default setting for Power control
+ ccflags-y += -DRTW_ENABLE_WIFI_CONTROL_FUNC
+ ccflags-y += -DRTW_SUPPORT_PLATFORM_SHUTDOWN
+@@ -1645,7 +1667,9 @@ ifeq ($(CONFIG_PLATFORM_ARM_RK3066), y)
+ ccflags-y += -DCONFIG_PLATFORM_ARM_RK3066
+ ccflags-y += -DRTW_ENABLE_WIFI_CONTROL_FUNC
+ ccflags-y += -DCONFIG_LITTLE_ENDIAN
++ifeq ($(CONFIG_CONCURRENT_MODE),y)
+ ccflags-y += -DCONFIG_CONCURRENT_MODE
++endif
+ ccflags-y += -DCONFIG_IOCTL_CFG80211
+ ifeq ($(CONFIG_SDIO_HCI), y)
+ ccflags-y += -DRTW_SUPPORT_PLATFORM_SHUTDOWN
+@@ -1695,7 +1719,9 @@ ifeq ($(CONFIG_PLATFORM_ARM_SUNxI), y)
+ ccflags-y += -DCONFIG_LITTLE_ENDIAN
+ ccflags-y += -DCONFIG_PLATFORM_ARM_SUNxI
+ # default setting for Android 4.1, 4.2
++ifeq ($(CONFIG_CONCURRENT_MODE),y)
+ ccflags-y += -DCONFIG_CONCURRENT_MODE
++endif
+ ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ 
+ ccflags-y += -DCONFIG_PLATFORM_OPS
+@@ -1722,7 +1748,9 @@ ccflags-y += -DCONFIG_LITTLE_ENDIAN
+ ccflags-y += -DCONFIG_PLATFORM_ARM_SUN6I
+ ccflags-y += -DCONFIG_TRAFFIC_PROTECT
+ # default setting for Android 4.1, 4.2, 4.3, 4.4
++ifeq ($(CONFIG_CONCURRENT_MODE),y)
+ ccflags-y += -DCONFIG_CONCURRENT_MODE
++endif
+ ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ ccflags-y +=  -DCONFIG_QOS_OPTIMIZATION
+ 
+@@ -1754,7 +1782,9 @@ ccflags-y += -DCONFIG_LITTLE_ENDIAN
+ ccflags-y += -DCONFIG_PLATFORM_ARM_SUN7I
+ ccflags-y += -DCONFIG_TRAFFIC_PROTECT
+ # default setting for Android 4.1, 4.2, 4.3, 4.4
++ifeq ($(CONFIG_CONCURRENT_MODE),y)
+ ccflags-y += -DCONFIG_CONCURRENT_MODE
++endif
+ ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ ccflags-y +=  -DCONFIG_QOS_OPTIMIZATION
+ 
+@@ -1785,7 +1815,9 @@ ccflags-y += -DCONFIG_PLATFORM_ARM_SUN8I
+ ccflags-y += -DCONFIG_PLATFORM_ARM_SUN8I_W3P1
+ ccflags-y += -DCONFIG_TRAFFIC_PROTECT
+ # default setting for Android 4.1, 4.2
++ifeq ($(CONFIG_CONCURRENT_MODE),y)
+ ccflags-y += -DCONFIG_CONCURRENT_MODE
++endif
+ ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ 
+ ccflags-y += -DCONFIG_PLATFORM_OPS
+@@ -1812,7 +1844,9 @@ ccflags-y += -DCONFIG_PLATFORM_ARM_SUN8I
+ ccflags-y += -DCONFIG_PLATFORM_ARM_SUN8I_W5P1
+ ccflags-y += -DCONFIG_TRAFFIC_PROTECT
+ # default setting for Android 4.1, 4.2
++ifeq ($(CONFIG_CONCURRENT_MODE),y)
+ ccflags-y += -DCONFIG_CONCURRENT_MODE
++endif
+ ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ 
+ # Enable this for Android 5.0
+@@ -1844,7 +1878,9 @@ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ARM_RTD299X), y)
+ ccflags-y += -DCONFIG_LITTLE_ENDIAN
++ifeq ($(CONFIG_CONCURRENT_MODE),y)
+ ccflags-y += -DCONFIG_CONCURRENT_MODE
++endif
+ ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ ifeq ($(CONFIG_ANDROID), y)
+ # Enable this for Android 5.0
+@@ -1857,7 +1893,9 @@ endif
+ ifeq ($(CONFIG_PLATFORM_ARM_RTD299X_LG), y)
+ ccflags-y += -DCONFIG_LITTLE_ENDIAN
+ ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
++ifeq ($(CONFIG_CONCURRENT_MODE),y)
+ ccflags-y += -DCONFIG_CONCURRENT_MODE
++endif
+ ccflags-y += -DRTW_P2P_GROUP_INTERFACE=1
+ ccflags-y += -DCONFIG_IFACE_NUMBER=3
+ #ccflags-y += -DCONFIG_FIX_HWPORT
+@@ -1883,8 +1921,10 @@ endif
+ ifeq ($(CONFIG_PLATFORM_HISILICON), y)
+ ccflags-y += -DCONFIG_LITTLE_ENDIAN -DCONFIG_PLATFORM_HISILICON
+ ifeq ($(SUPPORT_CONCURRENT),y)
++ifeq ($(CONFIG_CONCURRENT_MODE),y)
+ ccflags-y += -DCONFIG_CONCURRENT_MODE
+ endif
++endif
+ ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ ARCH := arm
+ ifeq ($(CROSS_COMPILE),)
+@@ -1902,7 +1942,9 @@ ccflags-y += -DCONFIG_PLATFORM_HISILICON_HI3798
+ #ccflags-y += -DCONFIG_PLATFORM_HISILICON_HI3798_MV200_HDMI_DONGLE
+ ccflags-y += -DCONFIG_LITTLE_ENDIAN
+ # default setting for Android
++ifeq ($(CONFIG_CONCURRENT_MODE),y)
+ ccflags-y += -DCONFIG_CONCURRENT_MODE
++endif
+ ccflags-y += -DCONFIG_IOCTL_CFG80211
+ ccflags-y += -DRTW_USE_CFG80211_STA_EVENT
+ # default setting for Android 5.x and later
+@@ -1967,7 +2009,9 @@ endif
+ 
+ ifeq ($(CONFIG_PLATFORM_ARM_WMT), y)
+ ccflags-y += -DCONFIG_LITTLE_ENDIAN
++ifeq ($(CONFIG_CONCURRENT_MODE),y)
+ ccflags-y += -DCONFIG_CONCURRENT_MODE
++endif
+ ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ ccflags-y += -DCONFIG_PLATFORM_OPS
+ ifeq ($(CONFIG_SDIO_HCI), y)
+@@ -1984,7 +2028,9 @@ ccflags-y += -DCONFIG_LITTLE_ENDIAN
+ #ccflags-y += -DCONFIG_PLATFORM_ARM_SUN7I
+ ccflags-y += -DCONFIG_TRAFFIC_PROTECT
+ # default setting for Android 4.1, 4.2
++ifeq ($(CONFIG_CONCURRENT_MODE),y)
+ ccflags-y += -DCONFIG_CONCURRENT_MODE
++endif
+ ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ #ccflags-y +=  -DCONFIG_QOS_OPTIMIZATION
+ ccflags-y += -DCONFIG_QOS_OPTIMIZATION
+@@ -2035,7 +2081,9 @@ ccflags-y += -DCONFIG_LITTLE_ENDIAN
+ ccflags-y += -DRTK_129X_PLATFORM
+ ccflags-y += -DCONFIG_TRAFFIC_PROTECT
+ # default setting for Android 4.1, 4.2
++ifeq ($(CONFIG_CONCURRENT_MODE),y)
+ ccflags-y += -DCONFIG_CONCURRENT_MODE
++endif
+ ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ #ccflags-y += -DCONFIG_P2P_IPS -DCONFIG_QOS_OPTIMIZATION
+ ccflags-y += -DCONFIG_QOS_OPTIMIZATION
+@@ -2085,7 +2133,9 @@ endif
+ ifeq ($(CONFIG_PLATFORM_NOVATEK_NT72668), y)
+ ccflags-y += -DCONFIG_PLATFORM_NOVATEK_NT72668
+ ccflags-y += -DCONFIG_LITTLE_ENDIAN
++ifeq ($(CONFIG_CONCURRENT_MODE),y)
+ ccflags-y += -DCONFIG_CONCURRENT_MODE
++endif
+ ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ ccflags-y += -DCONFIG_USE_USB_BUFFER_ALLOC_RX
+ ccflags-y += -DCONFIG_USE_USB_BUFFER_ALLOC_TX
+@@ -2099,7 +2149,9 @@ endif
+ ifeq ($(CONFIG_PLATFORM_ARM_TCC8930_JB42), y)
+ ccflags-y += -DCONFIG_LITTLE_ENDIAN
+ # default setting for Android 4.1, 4.2
++ifeq ($(CONFIG_CONCURRENT_MODE),y)
+ ccflags-y += -DCONFIG_CONCURRENT_MODE
++endif
+ ccflags-y += -DCONFIG_IOCTL_CFG80211 -DRTW_USE_CFG80211_STA_EVENT
+ ARCH := arm
+ CROSS_COMPILE := /home/android_sdk/Telechips/v13.05_r1-tcc-android-4.2.2_tcc893x-evm_build/prebuilts/gcc/linux-x86/arm/arm-eabi-4.6/bin/arm-eabi-
+@@ -2119,7 +2171,9 @@ ifeq ($(CONFIG_PLATFORM_AML_S905), y)
+ ccflags-y += -DCONFIG_PLATFORM_AML_S905
+ ccflags-y += -DCONFIG_LITTLE_ENDIAN -fno-pic
+ # default setting for Android
++ifeq ($(CONFIG_CONCURRENT_MODE),y)
+ ccflags-y += -DCONFIG_CONCURRENT_MODE
++endif
+ ccflags-y += -DCONFIG_IOCTL_CFG80211
+ ccflags-y += -DRTW_USE_CFG80211_STA_EVENT
+ # default setting for Android 5.x and later
+@@ -2152,7 +2206,9 @@ ccflags-y += -Wno-error=date-time
+ ccflags-y += -DCONFIG_PLATFORM_ZTE_ZX296716
+ ccflags-y += -DCONFIG_LITTLE_ENDIAN
+ # default setting for Android
++ifeq ($(CONFIG_CONCURRENT_MODE),y)
+ ccflags-y += -DCONFIG_CONCURRENT_MODE
++endif
+ ccflags-y += -DCONFIG_IOCTL_CFG80211
+ ccflags-y += -DRTW_USE_CFG80211_STA_EVENT
+ # default setting for Android 5.x and later

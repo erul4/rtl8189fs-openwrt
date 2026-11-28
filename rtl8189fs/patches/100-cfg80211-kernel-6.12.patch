@@ -1,0 +1,38 @@
+diff --git a/os_dep/linux/ioctl_cfg80211.c b/os_dep/linux/ioctl_cfg80211.c
+index 92fef4d..15546a3 100644
+--- a/os_dep/linux/ioctl_cfg80211.c
++++ b/os_dep/linux/ioctl_cfg80211.c
+@@ -5011,6 +5011,24 @@ static int cfg80211_rtw_start_ap(struct wiphy *wiphy, struct net_device *ndev,
+ 		ret = -ENOTSUPP;
+ 		goto exit;
+ 	}
++#if (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 8, 0))
++	/* Modern cfg80211 passes the AP channel in chandef; the legacy .set_channel
++	 * callback is absent on current kernels, so apply it before starting beacons. */
++	if (settings->chandef.chan) {
++		u8 channel = settings->chandef.chan->hw_value;
++		u8 width = CHANNEL_WIDTH_20;
++		u8 offset = HAL_PRIME_CHNL_OFFSET_DONT_CARE;
++
++		if (settings->chandef.width == NL80211_CHAN_WIDTH_40) {
++			width = CHANNEL_WIDTH_40;
++			offset = settings->chandef.center_freq1 > settings->chandef.chan->center_freq ?
++				HAL_PRIME_CHNL_OFFSET_LOWER : HAL_PRIME_CHNL_OFFSET_UPPER;
++		}
++		RTW_INFO(FUNC_NDEV_FMT" start AP on channel %u, width %u\n",
++			FUNC_NDEV_ARG(ndev), channel, width);
++		rtw_set_chbw_cmd(adapter, channel, width, offset, RTW_CMDF_WAIT_ACK);
++	}
++#endif
+ 	rtw_mi_scan_abort(adapter, _TRUE);
+ 	rtw_mi_buddy_set_scan_deny(adapter, 300);
+ 
+@@ -6006,7 +6024,7 @@ static int	cfg80211_rtw_set_channel(struct wiphy *wiphy
+ #endif /*#if (LINUX_VERSION_CODE < KERNEL_VERSION(3, 6, 0))*/
+ 
+ static int cfg80211_rtw_set_monitor_channel(struct wiphy *wiphy
+-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 13, 0))
++#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 12, 0))
+ 	, struct net_device *dev
+ 	, struct cfg80211_chan_def *chandef
+ #elif (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 8, 0))

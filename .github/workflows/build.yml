@@ -81,7 +81,12 @@ jobs:
           set -euo pipefail
           module="$GITHUB_WORKSPACE/8189fs.ko"
           test -s "$module"
-          test "$(modinfo -F vermagic "$module" | awk '{print $1}')" = "${KERNEL_VERSION}-ophub"
+          expected_release="$(cat "$KERNEL_DIR/include/config/kernel.release")"
+          actual_vermagic="$(modinfo -F vermagic "$module")"
+          echo "Expected kernel release: $expected_release"
+          echo "Built module vermagic: $actual_vermagic"
+          test "$expected_release" = "${KERNEL_VERSION}-ophub"
+          test "$(awk '{print $1}' <<< "$actual_vermagic")" = "$expected_release"
 
           mkdir -p dist
           name="rtl8189fs-hg680p-${KERNEL_VERSION}-ophub.ko"

@@ -27,7 +27,7 @@ define KernelPackage/rtl8189fs/description
 endef
 
 define Build/Compile
-	+$(KERNEL_MAKE) M="$(PKG_BUILD_DIR)" modules
+	+$(KERNEL_MAKE) M="$(PKG_BUILD_DIR)" CONFIG_RTL8189FS=m modules
 endef
 
 $(eval $(call KernelPackage,rtl8189fs))

@@ -71,6 +71,7 @@ jobs:
           make -C "$KERNEL_DIR" \
             ARCH=arm64 \
             CROSS_COMPILE=aarch64-linux-gnu- \
+            CONFIG_RTL8189FS=m \
             M="$GITHUB_WORKSPACE" \
             modules
 
